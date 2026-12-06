@@ -1,0 +1,616 @@
+.book-builder {
+  display: grid;
+  gap: 24px;
+}
+
+.book-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.book-settings,
+.book-select {
+  display: grid;
+  gap: 18px;
+}
+
+.book-settings h2 {
+  margin: -8px 0 0;
+  color: var(--deep);
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.book-settings .form-field + .form-field {
+  margin-top: -5px;
+}
+
+.cover-upload {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  padding: 13px 14px;
+  border: 1px dashed #d8cebf;
+  background: #faf7f0;
+  color: #71675b;
+  cursor: pointer;
+}
+
+.cover-upload > svg {
+  grid-row: span 2;
+  width: 19px;
+  color: #819078;
+}
+
+.cover-upload span {
+  font-size: 12px;
+}
+
+.cover-upload small {
+  margin-top: 3px;
+  color: #9a9083;
+  font-size: 10px;
+}
+
+.cover-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cover-upload:focus-within {
+  outline: 3px solid rgba(141, 155, 131, 0.45);
+  outline-offset: 3px;
+}
+
+.book-select-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.book-select-heading h2 {
+  margin: 0;
+  color: var(--deep);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.book-select-heading h2 span {
+  margin-left: 6px;
+  color: #929083;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-select-heading > span,
+.print-tip {
+  color: #92887b;
+  font-size: 10px;
+}
+
+.book-chapter-list {
+  display: grid;
+  border-top: 1px solid #eee8de;
+}
+
+.book-chapter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  border-bottom: 1px solid #eee8de;
+}
+
+.book-chapter-option > label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.book-chapter-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.chapter-checkbox {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border: 1px solid #cfc5b6;
+  color: transparent;
+  background: #fffdf8;
+}
+
+.chapter-checkbox svg {
+  width: 13px;
+  height: 13px;
+}
+
+.book-chapter-option.selected .chapter-checkbox {
+  border-color: #8d9b83;
+  background: #8d9b83;
+  color: white;
+}
+
+.book-chapter-option input:focus-visible + .chapter-checkbox {
+  outline: 3px solid rgba(141, 155, 131, 0.45);
+  outline-offset: 3px;
+}
+
+.book-chapter-option label > span:last-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.book-chapter-option strong {
+  overflow: hidden;
+  color: #51483e;
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-chapter-option small {
+  color: #93897d;
+  font-size: 10px;
+}
+
+.chapter-order {
+  display: flex;
+  gap: 4px;
+}
+
+.chapter-order button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e7dfd3;
+  background: #fffdf8;
+  color: #756b5f;
+  cursor: pointer;
+}
+
+.chapter-order button:disabled {
+  color: #c8c0b5;
+  cursor: not-allowed;
+}
+
+.chapter-order svg {
+  width: 14px;
+  height: 14px;
+}
+
+.book-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 23px 14px;
+  border: 1px dashed #ded6c9;
+  color: #8d8479;
+  text-align: center;
+}
+
+.book-empty svg {
+  width: 22px;
+  color: #8d9b83;
+}
+
+.book-empty p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.book-notice {
+  padding: 10px 12px;
+  border: 1px solid #dce2d6;
+  background: #f0f2ec;
+  color: #65715d;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.book-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.book-action-row .button {
+  gap: 7px;
+}
+
+.book-action-row .button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.print-tip {
+  margin: -8px 0 0;
+  line-height: 1.7;
+}
+
+.book-preview-area {
+  padding: 24px;
+  border: 1px solid #e9e1d5;
+  background: #eee8de;
+}
+
+.book-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.book-preview-heading > span {
+  color: #918679;
+  font-size: 10px;
+}
+
+.memoir-book {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.memoir-cover,
+.memoir-foreword,
+.memoir-chapter,
+.memoir-last-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 680px);
+  min-height: 790px;
+  padding: 62px 72px;
+  overflow: hidden;
+  background-color: #fffdf8;
+  box-shadow: 0 9px 28px rgba(66, 52, 37, 0.1);
+}
+
+.memoir-cover {
+  justify-content: space-between;
+  color: #f9f5eb;
+  background-image: radial-gradient(ellipse at 76% 24%, rgba(200, 176, 135, 0.28), transparent 43%), linear-gradient(145deg, #5d4a39 0%, #806b53 54%, #a08c72 100%);
+  background-position: center;
+  background-size: cover;
+}
+
+.memoir-cover::after {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 253, 248, 0.45);
+  content: "";
+  pointer-events: none;
+}
+
+.memoir-small-title,
+.memoir-author,
+.memoir-date,
+.memoir-page-label,
+.memoir-last-page > span {
+  color: #b8a78f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.memoir-small-title {
+  color: rgba(255, 253, 248, 0.76);
+  text-align: center;
+}
+
+.memoir-cover-title {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  padding: 48px 0;
+  border-top: 1px solid rgba(255, 253, 248, 0.45);
+  border-bottom: 1px solid rgba(255, 253, 248, 0.45);
+  text-align: center;
+}
+
+.memoir-cover-title > span {
+  color: #fffdf8;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.memoir-cover-title i {
+  color: rgba(255, 253, 248, 0.8);
+  font-size: 13px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+.memoir-cover-rule {
+  width: 44px;
+  height: 1px;
+  margin: 0 auto -22px;
+  background: rgba(255, 253, 248, 0.58);
+}
+
+.memoir-author,
+.memoir-date {
+  z-index: 1;
+  color: rgba(255, 253, 248, 0.82);
+  text-align: center;
+}
+
+.memoir-foreword {
+  justify-content: center;
+  padding: 80px 92px;
+  background-image: linear-gradient(135deg, #faf7f0, #fffdf8 48%, #f6f0e7);
+}
+
+.memoir-page-label {
+  color: #9a8a76;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.memoir-quote-mark {
+  margin: 45px 0 12px;
+  color: #b39b7d;
+  font-family: Georgia, serif;
+  font-size: 72px;
+  line-height: 0.7;
+}
+
+.memoir-foreword > p {
+  color: #554b40;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 23px;
+  line-height: 2;
+  letter-spacing: 0.06em;
+}
+
+.memoir-author-sign {
+  align-self: flex-end;
+  margin-top: 35px;
+  color: #877968;
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: 13px;
+}
+
+.memoir-chapter {
+  padding-top: 70px;
+  background-image: linear-gradient(160deg, #fffdf8 0%, #fffdf8 65%, #f8f3ea 100%);
+}
+
+.memoir-chapter-number {
+  margin: 62px 0 16px;
+  color: #d9cebd;
+  font-family: Georgia, serif;
+  font-size: 58px;
+  line-height: 1;
+}
+
+.memoir-chapter h3 {
+  margin: 0;
+  color: #493f35;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+.memoir-time {
+  margin-top: 10px;
+  color: #998b79;
+  font-size: 11px;
+}
+
+.memoir-body {
+  margin-top: 40px;
+  color: #5f564b;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 15px;
+  line-height: 2.2;
+  letter-spacing: 0.025em;
+}
+
+.memoir-body p {
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+}
+
+.memoir-audio-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 11px 13px;
+  border: 1px solid #e9e2d7;
+  color: #7a7064;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.memoir-audio-share svg {
+  width: 15px;
+  flex: 0 0 auto;
+}
+
+.memoir-page-number {
+  align-self: center;
+  margin-top: auto;
+  padding-top: 36px;
+  color: #a89c8c;
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+
+.memoir-last-page {
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  background: #f5f1e8;
+  text-align: center;
+}
+
+.memoir-last-page > p {
+  color: #62584c;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: 21px;
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+}
+
+.memoir-last-page > span:last-child {
+  color: #8f806e;
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 900px) {
+  .book-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .memoir-cover,
+  .memoir-foreword,
+  .memoir-chapter,
+  .memoir-last-page {
+    min-height: 680px;
+    padding: 48px 52px;
+  }
+}
+
+@media (max-width: 680px) {
+  .book-preview-area {
+    margin-inline: -4px;
+    padding: 14px;
+  }
+
+  .book-preview-heading > span {
+    line-height: 1.7;
+  }
+
+  .memoir-book {
+    gap: 12px;
+  }
+
+  .memoir-cover,
+  .memoir-foreword,
+  .memoir-chapter,
+  .memoir-last-page {
+    min-height: 520px;
+    padding: 34px 26px;
+  }
+
+  .memoir-cover::after {
+    inset: 11px;
+  }
+
+  .memoir-cover-title {
+    padding: 32px 0;
+  }
+
+  .memoir-cover-title > span {
+    font-size: 34px;
+  }
+
+  .memoir-foreword > p {
+    font-size: 19px;
+  }
+
+  .memoir-chapter-number {
+    margin-top: 40px;
+  }
+
+  .memoir-chapter h3 {
+    font-size: 25px;
+  }
+
+  .memoir-body {
+    margin-top: 28px;
+    font-size: 14px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #memoir-book,
+  #memoir-book * {
+    visibility: visible !important;
+  }
+
+  #memoir-book {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+
+  .memoir-cover,
+  .memoir-foreword,
+  .memoir-chapter,
+  .memoir-last-page {
+    display: flex;
+    width: 100%;
+    min-height: calc(297mm - 32mm);
+    margin: 0;
+    padding: 20mm 18mm;
+    overflow: visible;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .memoir-last-page {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

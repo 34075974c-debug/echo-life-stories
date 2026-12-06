@@ -1,0 +1,21 @@
+"use client"
+
+import { useMemo, useState } from "react"
+import { AppShell } from "./app-shell"
+import { useEcho } from "./store"
+import { ArrowRight, BookOpen, CircleAlert, ClipboardList, FileCheck2, HeartHandshake, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react"
+
+export function AdminClient() {
+  const { stories, conversations, demo } = useEcho()
+  const [activeTab, setActiveTab] = useState<"overview" | "consent" | "safety">("overview")
+  const stats = useMemo(() => ({ stories: stories.length, confirmed: stories.filter((item) => item.status === "confirmed").length, inProgress: conversations.filter((item) => item.status === "active").length, shared: stories.filter((item) => item.permission && item.permission !== "private").length }), [stories, conversations])
+  return <AppShell title="授权服务台" eyebrow="只处理有明确授权的服务事项" description="服务人员不会默认获得私人故事或音频。所有协助工作都应从本人明确同意开始。">
+    <div className="admin-banner"><ShieldCheck /><div><strong>隐私边界优先</strong><span>此页面只展示演示统计与授权工作流程，不向管理员呈现未经许可的故事正文。</span></div><span className="admin-demo-pill">{demo ? "演示数据" : "受权限策略保护"}</span></div>
+    <nav className="admin-tabs" aria-label="服务台视图">{[{ id: "overview", label: "服务概览", icon: ClipboardList }, { id: "consent", label: "授权记录", icon: FileCheck2 }, { id: "safety", label: "人工关注流程", icon: HeartHandshake }].map(({ id, label, icon: Icon }) => <button type="button" key={id} aria-current={activeTab === id ? "page" : undefined} className={activeTab === id ? "admin-tab active" : "admin-tab"} onClick={() => setActiveTab(id as typeof activeTab)}><Icon />{label}</button>)}</nav>
+    {activeTab === "overview" && <><div className="admin-stats"><StatCard icon={<UsersRound />} label="已授权服务对象" value={demo ? "03" : "—"} note={demo ? "演示账号" : "需先建立服务关系"} /><StatCard icon={<BookOpen />} label="故事整理总数" value={String(stats.stories).padStart(2, "0")} note="只统计，不展示正文" /><StatCard icon={<FileCheck2 />} label="本人已确认" value={String(stats.confirmed).padStart(2, "0")} note="已确认故事数" /><StatCard icon={<CircleAlert />} label="需要人工关注" value="—" note="无自动心理诊断" /></div><section className="panel admin-section"><div className="section-title-row"><div><h2>服务授权边界</h2><p>每次读取私人内容都必须有对应的 consent 记录和权限判断。</p></div><span className="pill pill-sage">最小必要访问</span></div><div className="permission-steps"><div><span>01</span><strong>征得本人同意</strong><p>记录服务范围、期限和可访问内容。</p></div><ArrowRight /><div><span>02</span><strong>建立服务关系</strong><p>由服务对象授权后，才关联工作人员。</p></div><ArrowRight /><div><span>03</span><strong>留存访问记录</strong><p>仅按授权范围执行，并记录必要操作。</p></div></div></section></>}
+    {activeTab === "consent" && <section className="panel admin-section"><div className="section-title-row"><div><h2>授权记录</h2><p>当前 schema 以 service_consents、story_shares 与 audit_logs 为授权记录来源。</p></div><span className="pill">只读演示</span></div><div className="admin-table"><div className="admin-table-head"><span>授权类型</span><span>内容范围</span><span>状态</span><span>操作</span></div><div className="admin-table-row"><span><LockKeyhole /> 服务对象内容授权</span><span>仅本人勾选的范围</span><span className="muted">需要本人授权</span><span><button type="button" disabled>查看记录</button></span></div><div className="admin-table-row"><span><BookOpen /> 故事家属分享</span><span>单篇故事</span><span className="muted">作者可撤回</span><span><button type="button" disabled>查看记录</button></span></div></div><div className="alert-note admin-consent-note"><LockKeyhole />未建立明确授权前，管理员不能浏览用户故事或媒体。当前项目没有配置机构邀请与服务授权工作流。</div></section>}
+    {activeTab === "safety" && <section className="panel admin-section safety-process"><div className="eyebrow-line"><HeartHandshake /> 人工关注流程</div><h2>关注的是支持需求，不是诊断标签。</h2><p>如果讲述者表达强烈不适，系统只会温和建议暂停并联系信任的人或专业人员。任何安全提醒都需要由受训人员核实，不由 AI 自动诊断。</p><div className="safety-checklist"><span><i>1</i> 先确认讲述者当下是否安全、是否愿意继续。</span><span><i>2</i> 尊重其暂停、跳过或结束讲述的决定。</span><span><i>3</i> 经本人同意后，再协助联系其信任的家人或专业人员。</span></div><p className="muted small-copy">此 MVP 尚未采集或推断情绪风险，不会自动建立心理档案。</p></section>}
+  </AppShell>
+}
+
+function StatCard({ icon, label, value, note }: { icon: React.ReactNode; label: string; value: string; note: string }) { return <article className="panel admin-stat-card"><span className="admin-stat-icon">{icon}</span><span>{label}</span><strong>{value}</strong><small>{note}</small></article> }
